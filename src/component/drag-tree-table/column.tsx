@@ -76,7 +76,7 @@ export const Column : React.FC<ColumnProps> = (
 
   let renderEle: ReactElement = (<div></div>)
   if (isHeader) {
-    const checkboxOrText = column.type == 'checkbox'
+    const checkboxOrText = column.type === 'checkbox'
       ? <input type="checkbox" className="checkbox" onClick={($event) => checkAll($event)}></input>
       : <span> {column.title} </span>
 

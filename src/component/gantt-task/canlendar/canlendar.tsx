@@ -96,7 +96,7 @@ export const Calendar: React.FC<CalendarProps> = (
     const dates = dateSetup.dates;
     const sortedDates: Array<{label: string, dates: Array<string>}> = [];
     const days: string[] = []
-    dates.map(date => {
+    dates.forEach(date => {
       const month = getLocaleMonth(date, locale);
       days.push(`${date.getDate().toString()}`)
       const monthObj = sortedDates.find(datesByMonth => datesByMonth.label === month)

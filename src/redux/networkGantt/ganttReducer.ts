@@ -9,11 +9,12 @@ export interface taskActionTypes {
   taskModel: Task;
 }
 
-
-export default (state:taskState = {taskModel:{}}, action: taskActionTypes) => {
+const ganttReducer = (state: taskState = {taskModel: {}}, action: taskActionTypes) => {
   switch (action.type) {
     case 'enter':
       return {taskModel: action.taskModel}
   }
   return state
-}
+};
+
+export default ganttReducer

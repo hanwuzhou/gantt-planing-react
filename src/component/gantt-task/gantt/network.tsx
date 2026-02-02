@@ -22,9 +22,8 @@ export const Network: React.FunctionComponent<GanttProps> = (
 ) => {
   const [columnHeader, setColumnHeader] = useState(columnData)
   const rowHeight = 56;
-  const isdraggable = true;
   const [folder, setFolder] = useState(false);
-  const [tasks, setTasks] = useState<Task[]>(taskData); // 原始数据
+  const [tasks] = useState<Task[]>(taskData); // 原始数据
   const [dateSetup, setDateSetup] = useState<DateSetup>(() => {
     const [startDate, endDate] = ganttDateRange(tasks, scaleMode, preStepsCount);
     return {scaleMode, dates: seedDates(startDate, endDate, scaleMode)};
@@ -47,7 +46,7 @@ export const Network: React.FunctionComponent<GanttProps> = (
     headerHeight,
     columnWidth,
   };
-  const customField = {
+  const _customField = {
     id: 'id',
     parent_id: 'parent_id',
     order: 'order',
@@ -83,7 +82,7 @@ export const Network: React.FunctionComponent<GanttProps> = (
     //   calendarRef.current.scrollLeft = ganttRightRef.current.scrollLeft
     //   ganttFooterRef.current.scrollLeft = ganttRightRef.current.scrollLeft
     // })
-  }, [tasks,viewMode, columnWidth])
+  }, [tasks, viewMode, columnWidth, preStepsCount, scaleMode])
 
   const handleRightScroll = () => {
     calendarRef.current.scrollLeft = ganttFooterRef.current.scrollLeft

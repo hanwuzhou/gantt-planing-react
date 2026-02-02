@@ -1,5 +1,5 @@
-import {GroupScaled, ProjectTask, Task} from "../../../types/public-types";
-import {AdmData, ArrowCode, BarTask, CircleCode, DoubleData, VirtualNode} from "../../../types/bar-task";
+import {ProjectTask, Task} from "../../../types/public-types";
+import {BarTask} from "../../../types/bar-task";
 
 export const convertToBarTasks = (
   tasks: Task[],
@@ -143,7 +143,7 @@ export function debounce(func: any, delay: number) {
 export const getUuid = () => {
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
     var r = Math.random() * 16 | 0,
-      v = c == 'x' ? r : (r & 0x3 | 0x8);
+      v = c === 'x' ? r : ((r & 0x3) | 0x8);
     return v.toString(16);
   });
 }
@@ -169,12 +169,13 @@ export const sortBy = (property: string, asc: boolean = true) => {
  */
 export const setWbsIndex = (data: Task[]) => {
   let queue = [...data];
-  let loop = 0;
+  let loopCount = 0;
   while (queue.length > 0) {
-    loop++
-    [...queue].forEach((child, i) => {
+    loopCount++
+    const currentQueue = [...queue];
+    currentQueue.forEach((child, i) => {
       queue.shift()
-      if (loop === 1) {
+      if (loopCount === 1) {
         child.wbs = i + 1 + "";
       }
       if (child.children && child.children.length > 0) {
@@ -312,7 +313,7 @@ export const updateNodeInTree=(treeList: Task[],id: number, obj: Task)=> {
     return;
   }
   for (let i = 0; i < treeList.length; i++) {
-    if (treeList[i].id == id) {
+    if (treeList[i].id === id) {
       treeList[i]= obj;
       break;
     }
@@ -322,7 +323,7 @@ export const updateNodeInTree=(treeList: Task[],id: number, obj: Task)=> {
 
 export const findNodeInTree = (data: Task[], id: number, callback: Function) => {
   for (let i = 0; i < data.length; i++) {
-    if (data[i].id == id) {
+    if (data[i].id === id) {
       return callback(data[i], i, data)
     }
     if (data[i].children) {

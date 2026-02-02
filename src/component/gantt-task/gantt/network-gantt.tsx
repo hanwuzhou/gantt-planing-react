@@ -342,7 +342,7 @@ class NetworkGantt extends React.Component<Props, State> {
   drag(e: React.DragEvent) {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move"
-    if (e.pageX === this.state.dragX && e.pageY == this.state.dragY) return;
+    if (e.pageX === this.state.dragX && e.pageY === this.state.dragY) return;
 
     this.setState({
       dragX: e.pageX,
@@ -361,7 +361,7 @@ class NetworkGantt extends React.Component<Props, State> {
     const newList: any = [];
     const curList = this.state.ganttTasks;
     let curDragItem: any = null;
-    let targetItem: any = null;
+    let _targetItem: any = null;
 
     let targetId = this.state.targetId
     let whereInsert = this.state.whereInsert
@@ -372,9 +372,9 @@ class NetworkGantt extends React.Component<Props, State> {
         const item = curList[i]
         let obj = func.deepClone(item);
         obj[listKey] = []
-        if (targetId == item[idKey]) {
+        if (targetId === item[idKey]) {
           curDragItem = _this.getItemById(tasks, window.dragId);
-          targetItem = _this.getItemById(tasks, targetId);
+          _targetItem = _this.getItemById(tasks, targetId);
           if (whereInsert === 'top') {
             curDragItem[parentIdKey] = item[parentIdKey]
             needPushList.push(curDragItem)
@@ -391,7 +391,7 @@ class NetworkGantt extends React.Component<Props, State> {
             needPushList.push(curDragItem)
           }
         } else {
-          if (window.dragId != item[idKey]) {
+          if (window.dragId !== item[idKey]) {
             needPushList.push(obj)
           }
         }
@@ -447,7 +447,7 @@ class NetworkGantt extends React.Component<Props, State> {
       const rh = row.clientHeight;
       if (x > rx && x < (rx + rw) && y > ry && y < (ry + rh)) {
         const diffY = y - ry
-        const pId = row.getAttribute('tree-p-id');
+        const _pId = row.getAttribute('tree-p-id');
         // 不允许改变层级结构，只能改变上下顺序逻辑
         targetId = row.getAttribute('tree-id');
         // hoverBlock = row.children[row.children.length - 1]
@@ -685,6 +685,7 @@ class NetworkGantt extends React.Component<Props, State> {
             />
           )
         }
+        return null;
       })
     })
     const contentElement = (

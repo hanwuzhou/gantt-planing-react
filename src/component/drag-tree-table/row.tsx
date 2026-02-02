@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React from "react";
 import {Column} from "./column";
 import {TreeColumn} from "../../types/public-types";
 import "./row.scss"

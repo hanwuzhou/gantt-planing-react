@@ -330,13 +330,13 @@ export const GanttDemo: React.FC = () => {
 
   const [scaleMode, setScaleMode] = useState(ScaleMode.Day)
   const [scaleIndicator, setScaleIndicator] = useState(0)
-  const [viewMode, setViewMode] = useState(ViewMode.GanttViewer)
+  const [viewMode, _setViewMode] = useState(ViewMode.GanttViewer)
   const [columnWidth, setColumnWidth] = useState(36)
 
-  const turnTo = () => {
+  const _turnTo = () => {
     history.push({pathname: '/network-diagram'})
   }
-  const turnToBig = () => {
+  const _turnToBig = () => {
     history.push({pathname: '/bigdata'})
   }
 
