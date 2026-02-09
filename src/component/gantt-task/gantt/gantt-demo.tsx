@@ -1,12 +1,13 @@
-import React, {useState} from "react";
-import {useHistory} from "react-router-dom";
-import {Network} from "./network";
-import {Task, TreeColumn, ScaleMode, ViewMode} from "../../../types/public-types";
-import {setWbsIndex} from "../helpers/bar-helper";
+import React from "react";
+import { Network } from "./network";
+import { Task, TreeColumn } from "../../../types/public-types";
+import { setWbsIndex } from "../helpers/bar-helper";
+import { useToolbarGantt } from "./ToolbarGanttContext";
 import "./gantt-demo.scss"
 
 
-const currentDate = new Date();
+/** 演示数据基准日期：固定为 2023 年，使时间轴与数据一致 */
+const currentDate = new Date(2023, 0, 15);
 const tasks: Task[] = [
   {
     id: 1,
@@ -326,63 +327,11 @@ const columnData: TreeColumn[] = [
 ]
 
 export const GanttDemo: React.FC = () => {
-  const history = useHistory()
-
-  const [scaleMode, setScaleMode] = useState(ScaleMode.Day)
-  const [scaleIndicator, setScaleIndicator] = useState(0)
-  const [viewMode, _setViewMode] = useState(ViewMode.GanttViewer)
-  const [columnWidth, setColumnWidth] = useState(36)
-
-  const _turnTo = () => {
-    history.push({pathname: '/network-diagram'})
-  }
-  const _turnToBig = () => {
-    history.push({pathname: '/bigdata'})
-  }
-
-  /**
-   * 切换时间步长 0：日 1：周 2：月
-   * @param index
-   */
-  const changeScaleIndicator = (index: number) => {
-    let width: number = 36, mode: ScaleMode = ScaleMode.Day
-    switch (index) {
-      case 0:
-        width = 36
-        mode = ScaleMode.Day
-        break
-      case 1:
-        width = 144
-        mode = ScaleMode.Week
-        break
-      case 2:
-        width = 260
-        mode = ScaleMode.Month
-        break
-    }
-    setScaleIndicator(index)
-    setScaleMode(mode)
-    setColumnWidth(width)
-  }
-  const newTasks = setWbsIndex(tasks)
+  const { viewMode, scaleMode, columnWidth } = useToolbarGantt();
+  const newTasks = setWbsIndex(tasks);
 
   return (
-    <div className={'gantt-demo'}>
-      <div className="gantt-time">
-        <div className="gantt-zoom">
-          {
-            ['日', '周', '月'].map((item, index) => {
-              let className = 'gantt-time-item'
-              if (index === scaleIndicator) {
-                className += " gantt-time-active"
-              }
-              return (
-                <div className={className} key={index} onClick={() => changeScaleIndicator(index)}>{item}</div>
-              )
-            })
-          }
-        </div>
-      </div>
+    <div className="gantt-demo">
       <Network
         taskData={newTasks}
         columnData={columnData}
@@ -391,5 +340,5 @@ export const GanttDemo: React.FC = () => {
         columnWidth={columnWidth}
       />
     </div>
-  )
-}
+  );
+};

@@ -56,9 +56,23 @@ export const convertToBar = (
   return {...task, x1, x2, y, index}
 }
 export const taskXCoordinate = (xDate: Date, dates: Date[], columnWidth: number) => {
-  const index = dates.findIndex(d => d.getTime() >= xDate.getTime()) - 1;
-  const remainderMillis = xDate.getTime() - dates[index].getTime();
-  const percentOfInterval = remainderMillis / (dates[index + 1].getTime() - dates[index].getTime());
+  if (!xDate || !(xDate instanceof Date) || isNaN(xDate.getTime())) return 0;
+  if (!dates || !Array.isArray(dates) || dates.length < 2) return 0;
+  const rawIndex = dates.findIndex(d => d && d.getTime() >= xDate.getTime());
+  let index: number;
+  if (rawIndex === -1) {
+    index = dates.length - 2;
+  } else if (rawIndex === 0) {
+    index = 0;
+  } else {
+    index = rawIndex - 1;
+  }
+  const d0 = dates[index];
+  const d1 = dates[index + 1];
+  if (!d0 || !d1) return index * (columnWidth + 1) - 1;
+  const remainderMillis = xDate.getTime() - d0.getTime();
+  const intervalMillis = d1.getTime() - d0.getTime();
+  const percentOfInterval = intervalMillis <= 0 ? 0 : Math.max(0, Math.min(1, remainderMillis / intervalMillis));
   const x = index * (columnWidth + 1) - 1 + percentOfInterval * (columnWidth + 1);
   return x;
 };

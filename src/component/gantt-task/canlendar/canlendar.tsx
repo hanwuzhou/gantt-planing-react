@@ -92,6 +92,73 @@ export const Calendar: React.FC<CalendarProps> = (
     return [headerTop.reverse(), headerBottom.reverse()]
   }
 
+  /** 季：顶部按年分组，底部显示 Q1/Q2/Q3/Q4 */
+  const getCalendarValuesForQuarter = () => {
+    const dates = dateSetup.dates;
+    const sortedByYear: Array<{ label: string; count: number }> = [];
+    const quarterLabels: string[] = [];
+    let lastYear = -1;
+    let yearCount = 0;
+    for (let i = 0; i < dates.length; i++) {
+      const date = dates[i];
+      const y = date.getFullYear();
+      const m = date.getMonth();
+      const q = Math.floor(m / 3) + 1;
+      quarterLabels.push(`Q${q}`);
+      if (y !== lastYear) {
+        if (lastYear >= 0) sortedByYear.push({ label: `${lastYear}年`, count: yearCount });
+        lastYear = y;
+        yearCount = 1;
+      } else {
+        yearCount++;
+      }
+    }
+    if (lastYear >= 0) sortedByYear.push({ label: `${lastYear}年`, count: yearCount });
+    const cellWidth = columnWidth + 1;
+    const headerTop: ReactChild[] = sortedByYear.map((item, index) => {
+      const width = { width: cellWidth * item.count - 1 + "px" };
+      return (
+        <div className="month-item" key={index} style={width}>
+          {item.label}
+        </div>
+      );
+    });
+    const headerBottom: ReactChild[] = quarterLabels.map((label, index) => {
+      const isLast = index === quarterLabels.length - 1;
+      const w = isLast ? (dates.length * cellWidth - 1) - (quarterLabels.length - 1) * cellWidth : cellWidth;
+      return (
+        <div className="day-item quarter-item" key={index} style={{ width: w + "px", flexShrink: 0 }}>
+          {label}
+        </div>
+      );
+    });
+    return [headerTop, headerBottom];
+  };
+
+  /** 年：顶部一行「年份」，底部显示各年；列宽与网格一致 (columnWidth+1)，总宽 n*(columnWidth+1)-1 */
+  const getCalendarValuesForYear = () => {
+    const dates = dateSetup.dates;
+    const cellWidth = columnWidth + 1;
+    const totalWidth = dates.length > 0 ? (cellWidth) * dates.length - 1 : 0;
+    const headerTop: ReactChild[] = dates.length > 0
+      ? [
+          <div className="month-item" key={0} style={{ width: totalWidth + "px" }}>
+            年份
+          </div>,
+        ]
+      : [];
+    const headerBottom: ReactChild[] = dates.map((date, index) => {
+      const isLast = index === dates.length - 1;
+      const w = isLast ? totalWidth - (dates.length - 1) * cellWidth : cellWidth;
+      return (
+        <div className="month-item year-item" key={index} style={{ width: w + "px", flexShrink: 0 }}>
+          {date.getFullYear()}年
+        </div>
+      );
+    });
+    return [headerTop, headerBottom];
+  };
+
   const getCalendarValuesForDay = () => {
     const dates = dateSetup.dates;
     const sortedDates: Array<{label: string, dates: Array<string>}> = [];
@@ -135,8 +202,8 @@ export const Calendar: React.FC<CalendarProps> = (
     return [headerTop, headerBottom]
   };
 
-  let headerTop: ReactChild[] = []
-  let headerBottom: ReactChild[] = []
+  let headerTop: ReactChild[] = [];
+  let headerBottom: ReactChild[] = [];
   switch (scaleMode) {
     case ScaleMode.Day:
       [headerTop, headerBottom] = getCalendarValuesForDay();
@@ -146,6 +213,12 @@ export const Calendar: React.FC<CalendarProps> = (
       break;
     case ScaleMode.Month:
       [headerTop, headerBottom] = getCalendarValuesForMonth();
+      break;
+    case ScaleMode.QuarterYear:
+      [headerTop, headerBottom] = getCalendarValuesForQuarter();
+      break;
+    case ScaleMode.Year:
+      [headerTop, headerBottom] = getCalendarValuesForYear();
       break;
   }
 

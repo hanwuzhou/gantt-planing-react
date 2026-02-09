@@ -35,10 +35,12 @@ export const Row : React.FC<RowProps> = (
   }
 ) => {
   const dragstart = (e: React.DragEvent<HTMLDivElement>) => {
-    const el : any = e.target
-    window.dragId = el.querySelector('.tree-row').getAttribute('tree-id');
-    window.dragPId = el.querySelector('.tree-row').getAttribute('tree-p-id');
-    window.dragParentNode = e.target;
+    const block = e.currentTarget;
+    const row = block.querySelector('.tree-row');
+    if (!row) return;
+    window.dragId = row.getAttribute('tree-id');
+    window.dragPId = row.getAttribute('tree-p-id');
+    window.dragParentNode = block;
     // el.style.opacity = String(0.8)
   }
   const dragend = (e: React.DragEvent) => {
